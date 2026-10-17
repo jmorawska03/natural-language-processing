@@ -1,0 +1,62 @@
+digraph parsetree {
+{
+rankdir="LR";
+node [shape="box"];
+edge [style="invis"];
+rank="same";
+36 [label="you"];
+39 [label="liked"];
+41 [label="my"];
+43 [label="telescope"];
+47 [label="in"];
+49 [label="the"];
+51 [label="garden"];
+36 -> 39 -> 41 -> 43 -> 47 -> 49 -> 51;
+}
+rankdir="TB";
+57;
+node [shape="none"]
+edge [style="solid"];
+57 [label="S"];
+57 -> 38;
+38 [label="NP"];
+38 -> 37;
+37 [label="Pron"];
+37 -> 36;
+57 [label="S"];
+57 -> 56;
+56 [label="VP"];
+56 -> 46;
+46 [label="VP"];
+46 -> 40;
+40 [label="V"];
+40 -> 39;
+46 [label="VP"];
+46 -> 45;
+45 [label="NP"];
+45 -> 42;
+42 [label="Det"];
+42 -> 41;
+45 [label="NP"];
+45 -> 44;
+44 [label="N"];
+44 -> 43;
+56 [label="VP"];
+56 -> 55;
+55 [label="PP"];
+55 -> 54;
+54 [label="PrepPhrase"];
+54 -> 48;
+48 [label="P"];
+48 -> 47;
+54 [label="PrepPhrase"];
+54 -> 53;
+53 [label="NP"];
+53 -> 50;
+50 [label="Det"];
+50 -> 49;
+53 [label="NP"];
+53 -> 52;
+52 [label="N"];
+52 -> 51;
+}

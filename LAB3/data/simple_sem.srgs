@@ -1,0 +1,8 @@
+#ABNF V1.0 utf-8;
+language en;
+public $S = $NP $VP;
+$NP = John;
+$NP = Mary;
+$VP = $V $NP;
+$V = likes;
+$V = sees;

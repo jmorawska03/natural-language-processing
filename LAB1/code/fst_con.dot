@@ -1,0 +1,23 @@
+digraph FST {
+  rankdir=LR;
+
+  node [shape=circle];
+  start [shape=point];
+  start -> q0;
+
+  q0 -> q2 [label="ab:ab"];
+  q0 -> q2 [label="weg:weg"];
+ 
+  q2 -> qInf2 [label="geben:geben+Verb+Inf"];
+  q2 -> qPart2 [label="gegeben:geben+Verb+Part2"];
+  q2 -> qAdj9 [label="gegebene:gegeben+Adj+Nom+Pl"];
+  q2 -> qI7 [label="gaben:geben+Verb+Pers13sg+Impf"];
+
+  node [shape=doublecircle];
+  qInf2;     
+  qPart2;    
+  qAdj9;    
+  qI7;    
+}
+
+

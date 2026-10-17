@@ -1,0 +1,44 @@
+// example grammar that is fully in relaxed CNF
+// allowed rule types:
+//   A -> a
+//   A -> B
+//   A -> B C
+#ABNF V1.0 utf-8;
+language en;
+
+public $S = $NP $VP;
+
+// unary non-terminal rules
+$NP = $Pron;
+$NP = $Nom;
+$Nom = $N;
+$PP = $PrepPhrase;
+$PrepPhrase = $P $NP;
+
+// binary rules
+$NP = $Det $N;
+$VP = $V $NP;
+$VP = $VP $PP;
+$Nom = $Adj $N;
+
+// lexical rules
+$Pron = I;
+$Pron = you;
+
+$Det = the;
+$Det = a;
+$Det = my;
+$Det = her;
+
+$Adj = small;
+$Adj = old;
+
+$N = duck;
+$N = telescope;
+$N = garden;
+
+$V = saw;
+$V = liked;
+
+$P = with;
+$P = in;

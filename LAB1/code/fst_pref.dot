@@ -1,0 +1,83 @@
+digraph FST {
+  rankdir=LR;
+
+  node [shape=circle];
+  start [shape=point];
+  start -> q0;
+
+// ========== PREFIX
+  q0 -> qA1 [label="a:a"];
+  qA1 -> qG0 [label="b:b"];
+  qA1 -> qAU2 [label="u:u"];
+  qAU2 -> qG0 [label="f:f"];
+  q0 -> qW1 [label="w:w"];
+  qW1 -> qW2 [label="e:e"];
+  qW2 -> qG0 [label="g:g"];
+  q0 -> qD1 [label="d:d"];
+  qD1 -> qD2 [label="u:u"];
+  qD2 -> qD3 [label="r:r"];
+  qD3 -> qD4 [label="c:c"];
+  qD4 -> qG0 [label="h:h"];
+  q0 -> qB1 [label="b:b"];
+  qB1 -> qB2 [label="e:e"];
+  qB2 -> qB3 [label="k:k"];
+  qB3 -> qB4 [label="a:a"];
+  qB4 -> qB5 [label="n:n"];
+  qB5 -> qB6 [label="n:n"];
+  qB6 -> qG0 [label="t:t"];
+  q0 -> qZ1 [label="z:z"];
+  qZ1 -> qZ2 [label="u:u"];
+  qZ2 -> qZ3 [label="r:r"];
+  qZ3 -> qZ4 [label="ü:ü"];
+  qZ4 -> qZ5 [label="c:c"];
+  qZ5 -> qG0 [label="k:k"];
+  qZ2 -> qG0 [label="ε:ε"];
+  q0 -> qG0 [label="ε:ε"];
+
+// ========= ROOT "geben"
+  qG0 -> qG1 [label="g:g"];
+  qG1 -> qG2 [label="e:e"];
+ 
+// ========= INFINITIV 
+  qG2 -> qG3 [label="b:b"];
+  qG3 -> qG4 [label="e:e"];
+  qG4 -> qG5 [label="n:n"];
+  qG5 -> qInf1 [label="ε:+Verb"];
+  qInf1 -> qInf2 [label="ε:+Inf"];
+
+ // ========= PARTIZIP II 
+  qG2 -> qP1 [label="g:ε"];
+  qP1 -> qP2 [label="e:ε"];
+  qP2 -> qP3 [label="b:b"];
+  qP3 -> qP4 [label="e:e"];
+  qP4 -> qP5 [label="n:n"];
+  qP5 -> qPart1 [label="ε:+Verb"];
+  qPart1 -> qPart2 [label="ε:+Part2"];
+
+   // ========= ADJEKTIV
+  qG2 -> qAdj1 [label="g:g"];
+  qAdj1 -> qAdj2 [label="e:e"];
+  qAdj2 -> qAdj3 [label="b:b"];
+  qAdj3 -> qAdj4 [label="e:e"];
+  qAdj4 -> qAdj5 [label="n:n"];
+  qAdj5 -> qAdj6 [label="e:ε"];
+  qAdj6 -> qAdj7 [label="ε:+Adj"];
+  qAdj7 -> qAdj8 [label="ε:+Nom"];
+  qAdj8 -> qAdj9 [label="ε:+Pl"];
+
+  // ========= IMPERFEKT =========
+  qG1 -> qI1 [label="a:e"];
+  qI1 -> qI2 [label="b:b"];
+  qI2 -> qI3 [label="ε:e"];
+  qI3 -> qI4 [label="ε:n"];
+  qI4 -> qI5 [label="ε:+Verb"];
+  qI5 -> qI6 [label="ε:+Pers13sg"];
+  qI6 -> qI7 [label="ε:+Impf"];
+
+  node [shape=doublecircle];
+  qInf2;     
+  qPart2;    
+  qAdj9;    
+  qI7;    
+}
+
